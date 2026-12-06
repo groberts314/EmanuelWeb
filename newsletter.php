@@ -9,7 +9,7 @@
   // Latest Issue Date
   // TODO: Change these values when uploading new PDF file and thumbnail each month -- should be only change required!
   $latestIssueYear = '2026';
-  $latestIssueMonth = '11';
+  $latestIssueMonth = '12';
   // END: Only Values that need to be changed when uploading new newsletter for the monthly update
 
   $latestIssueDateString = $latestIssueYear . '-' . $latestIssueMonth . '-01';
@@ -69,7 +69,7 @@
 
     <div class="row main-content inner-page-content">
       <div class="col-xs-12">
-        <h1 class="page-title" style="margin-bottom: 0">&ldquo;The Good News&rdquo; &ndash; <span class="hidden-xs hidden-sm">Emanuel&rsquo;s Monthly Newsletter &ndash;</span> <?= $newsletterMonthYearFormatted ?></h1>
+        <h1 class="page-title" style="margin-bottom: 0">&ldquo;The Emanuel Connection&rdquo; &ndash; <span class="hidden-xs hidden-sm">Emanuel&rsquo;s Monthly Newsletter &ndash;</span> <?= $newsletterMonthYearFormatted ?></h1>
       </div>
     </div>
     <div class="row" style="margin-bottom: 11px">
