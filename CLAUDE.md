@@ -66,7 +66,7 @@ This means: if a page references e.g. `/calendars/calendar-2026-05.pdf` or `/ima
 
 ### YouTube live-stream detection (`youtube-video-data.php`)
 
-JSON endpoint that scrapes the church's YouTube channel page to detect a live stream and falls back to the latest "worship"-titled video via the channel RSS feed. Returns `{status, isLive, title, iframeUrl, watchUrl}`. Currently not wired into any page (the homepage hardcodes the iframe `src` — see below).
+JSON endpoint that scrapes the church's YouTube channel page to detect a live stream and falls back to the latest "worship"-titled video via the channel RSS feed. Returns `{status, isLive, title, iframeUrl, watchUrl}`. `js/home.js` calls it on homepage load and swaps the `#youtube-iframe` `src` when the result differs, so the homepage picks up the newest worship video on its own. The live-stream detection (`isLive`) has never reliably worked, but the latest-video fallback is good enough for the maintainer; don't try to fix it unless asked.
 
 ## Common recurring updates
 
@@ -83,7 +83,7 @@ Edit `partials/homepage-v2-bible-readings.phtml` — change the Sunday date, lit
 
 ### Default homepage worship video
 
-In `index.php`, update the `src` of the `#youtube-iframe` inside `.fluid-width-video-wrapper` to `https://www.youtube-nocookie.com/embed/<VIDEO_ID>`. The surrounding `<?php /* ... */ ?>` blocks are alternative embed snippets kept around as templates — leave them commented.
+Only a fallback (shown if the `youtube-video-data` lookup fails or before it returns), so it's refreshed periodically, not weekly. In `index.php`, update the `src` of the `#youtube-iframe` inside `.fluid-width-video-wrapper` to `https://www.youtube-nocookie.com/embed/<VIDEO_ID>`. The surrounding `<?php /* ... */ ?>` blocks are alternative embed snippets kept around as templates — leave them commented.
 
 ### Upcoming events
 
